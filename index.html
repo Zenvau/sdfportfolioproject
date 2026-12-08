@@ -1,0 +1,106 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROMUALDO</title>
+    <link rel="stylesheet" href="maldz-css.css">
+</head>
+
+<body>
+    
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="#">
+                <img src="images/dpr.png" alt="logo">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="links active">HOME</a></li>
+            <li><a href="#details" class="links">DETAILS</a></li>
+            <li><a href="#music" class="links">MUSIC</a></li>
+            <li><a href="#others" class="links">OTHERS</a></li>
+        </ul>
+    </nav>
+    
+    <section class="content">
+    <div id="home" class="home-details">
+        <h2>MAIN</h2>
+        <p>PLACEHOLDER TEXT</p><br>
+    </div>
+    </section>
+
+    </section>
+
+    <section class="content">
+        <div class="details-table">
+        <h2  id="details">DETAILS</h2>
+        <p>PLACEHOLDER TEXT</p>
+        </div>
+    </section>   
+
+    <section class="content">
+    <div class="music-section">
+        <h3 id="music">MUSIC PROJECTS</h3>
+        
+    <div class="player-container">
+        <div class="main-player">
+        <img id="album-art" src=albumArt alt="Album Art">
+        <h2 id="track-title">Song Title</h2>
+        <h3 id="track-artist">Artist Name</h3>
+
+        <audio id="audio-element"></audio>
+
+        <div class="slider-container">
+            <span id="current-time">0:00</span>
+            <input type="range" id="seek-slider" min="0" max="100" value="0">
+            <span id="total-duration">0:00</span>
+        </div>
+
+        <div class="controls-row">
+            <div class="controls">
+            <button id="prev-btn" title="Previous">⏮</button>
+            <button id="play-btn" title="Play/Pause" class="play-main">▶</button>
+            <button id="next-btn" title="Next">⏭</button>
+            </div>
+            
+            <div class="volume-container">
+            <i id="volume-icon" class="fas fa-volume-up"></i>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7">
+            </div>
+        </div>
+        </div>
+
+        <div class="playlist-container">
+        <h3>Playlist</h3>
+        <ul id="playlist-queue">
+        </ul>
+        </div>
+    </div>
+    <p>PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT 
+        PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT 
+        PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT
+        PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT  
+    </p>
+    </div>
+    </section>
+
+
+  <div class="footer">
+        <br>
+        test
+  </div>
+
+
+
+
+
+
+
+
+</div>
+
+  <script src="musicplayer.js"></script>
+  <script src="nav.js"></script>
+</body>
+</html>
