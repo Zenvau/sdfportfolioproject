@@ -41,6 +41,12 @@ const trackList = [
     artist: "SILK||KEY",
     art: "images/daybreak.png",
     url: "audio/SILK KEY - Daybreak.mp3"
+  },
+  {
+    title: "Drumstep | Brighter Than The Sun",
+    artist: "Zenvau",
+    art: "images/nuke-cannon.png",
+    url: "audio/brighter-than-the-sun.mp3"
   }
 ];
 
@@ -62,8 +68,67 @@ const currentTimeDisplay = document.getElementById("current-time");
 const totalDurationDisplay = document.getElementById("total-duration");
 const playlistQueue = document.getElementById("playlist-queue");
 
+// VISUALIZER ELEMENTS & STATE
+const visualizer = document.getElementById("visualizer");
+const BAR_COUNT = 32;
+const bars = [];
+let audioCtx;
+let analyser;
+let dataArray;
+let isVisualizerInit = false;
+
+function initVisualizerBars() {
+  for (let i = 0; i < BAR_COUNT; i++) {
+    const bar = document.createElement("span");
+    visualizer.appendChild(bar);
+    bars.push(bar);
+  }
+}
+
+function setupAudioContext() {
+  if (!isVisualizerInit) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioCtx.createAnalyser();
+
+    const source = audioCtx.createMediaElementSource(audio);
+    source.connect(analyser);
+    analyser.connect(audioCtx.destination);
+
+    analyser.fftSize = 128;
+    dataArray = new Uint8Array(analyser.frequencyBinCount);
+    isVisualizerInit = true;
+  }
+
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+}
+
+function renderVisualizer() {
+  if (!isPlaying) {
+    resetVisualizer();
+    return;
+  }
+
+  requestAnimationFrame(renderVisualizer);
+  analyser.getByteFrequencyData(dataArray);
+
+  for (let i = 0; i < BAR_COUNT; i++) {
+    const value = dataArray[i] || 0;
+    const scale = Math.max(0.05, value / 255);
+    bars[i].style.transform = `scaleY(${scale})`;
+  }
+}
+
+function resetVisualizer() {
+  for (let i = 0; i < BAR_COUNT; i++) {
+    bars[i].style.transform = "scaleY(0.05)";
+  }
+}
+
 //PLAYER INIT
 function initPlayer() {
+  initVisualizerBars();
   renderPlaylist();
   loadTrack(currentTrackIndex);
   audio.volume = volumeSlider.value; // Sync layout start volume
@@ -116,17 +181,23 @@ function togglePlay() {
 }
 
 function playAudio() {
+  setupAudioContext();
   audio.play().then(() => {
     isPlaying = true;
     playBtn.textContent = '⏸';
+    renderVisualizer();
   }).catch(err => console.log("Playback error: ", err));
+  visualizer.classList.remove("paused");
 }
 
 function pauseAudio() {
   audio.pause();
   isPlaying = false;
   playBtn.textContent = '▶';
+  resetVisualizer();
+  visualizer.classList.add("paused");
 }
+
 
 function nextTrack() {
   currentTrackIndex = (currentTrackIndex + 1) % trackList.length;
@@ -172,7 +243,7 @@ audio.addEventListener("ended", nextTrack);
 volumeSlider.addEventListener("input", (e) => {
   const value = e.target.value;
   audio.volume = value;
-  
+
   if (value == 0) {
     volumeIcon.className = "fas fa-volume-mute";
   } else if (value < 0.4) {
