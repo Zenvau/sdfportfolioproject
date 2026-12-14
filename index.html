@@ -8,7 +8,7 @@
 </head>
 
 <body>
-    
+
     <nav class="navbar">
         <div class="nav-logo">
             <a href="#home">
@@ -19,77 +19,179 @@
             <li><a href="#home" class="links active">HOME</a></li>
             <li><a href="#details" class="links">DETAILS</a></li>
             <li><a href="#music" class="links">MUSIC</a></li>
-            <li><a href="#others" class="links">OTHERS</a></li>
         </ul>
     </nav>
-    
+
+    <div class="visualizer-bg" id="visualizer" aria-hidden="true"></div>
+
     <section class="content">
-    <div id="home" class="home-details">
-        <h2>MAIN</h2>
-        <p>PLACEHOLDER TEXT</p><br>
-    </div>
+        <div id="home" class="home-details">
+            <div class="main-img">
+                <img src="images/wanbaywan.jpg" alt="DPR">
+            </div>
+
+            <div class="home-text">
+                <p>I am Daniel Paul A. Romualdo, a 24-year old computer science student from the Philippines.
+                    I pride myself in my creativity and resourcefulness when tackling certain projects.
+                    I am willing to learn more and to explore anything that interests me.
+                </p><br>
+                <p>I mainly do music as a hobby and I am proficient in computers with some experience
+                    in programming, especially for school projects.
+                </p><br>
+            </div>
+            <h4 style="color: #b540ff;">CONTACT INFO</h4>
+            <ul class="contact">
+                <li>PERSONAL EMAIL <br>
+                    romualdodanielpaul@gmail.com
+                </li>
+                <li>SCHOOL EMAIL <br>
+                    aisat.romualdo252984@gmail.com
+                </li>
+            </ul>
+        </div>
     </section>
 
     </section>
 
     <section class="content">
         <div class="details-table">
-        <h2  id="details">DETAILS</h2>
-        <p>PLACEHOLDER TEXT</p>
+            <h2 id="details" style="color: #b540ff;">DETAILS</h2><br>
+            <table class="d-table">
+                <tr>
+                    <th>EDUCATION</th>
+                    <td>JUNIOR HIGH SCHOOL: JCKL Academy (2015-2019)<br>
+                        SENIOR HIGH SCHOOL: AISAT SHS & College - Dasmariñas (2019-2021)<br>
+                        COLLEGE: AISAT SHS & College - Dasmariñas (Current)
+                    </td>
+                </tr>
+                <tr>
+                    <th>HOBBIES & INTERESTS</th>
+                    <td>Video games <br>
+                        Music <br>
+                        Scale model kits
+                        Anime
+                    </td>
+                </tr>
+                <tr>
+                    <th>SKILLS</th>
+                    <td>Photoshop editing <br>
+                        Music making <br>
+                        Drawing <br>
+                        Printing <br>
+                        Driving
+                    </td>
+                </tr>
+            </table>
         </div>
-    </section>   
+    </section>
 
     <section class="content">
-    <div class="music-section">
-        <h3 id="music">MUSIC PROJECTS</h3>
-        
-    <div class="player-container">
-        <div class="main-player">
-        <img id="album-art" src=albumArt alt="Album Art">
-        <h2 id="track-title">Song Title</h2>
-        <h3 id="track-artist">Artist Name</h3>
+        <div class="music-section">
+            <h2 id="music" style="color: #b540ff;">MUSIC PROJECTS</h2>
 
-        <audio id="audio-element"></audio>
+            <div class="player-container">
+                <div class="main-player">
+                    <img id="album-art" src=albumArt alt="Album Art">
+                    <h2 id="track-title">Song Title</h2>
+                    <h3 id="track-artist">Artist Name</h3>
 
-        <div class="slider-container">
-            <span id="current-time">0:00</span>
-            <input type="range" id="seek-slider" min="0" max="100" value="0">
-            <span id="total-duration">0:00</span>
-        </div>
+                    <audio id="audio-element"></audio>
 
-        <div class="controls-row">
-            <div class="controls">
-            <button id="prev-btn" title="Previous">⏮</button>
-            <button id="play-btn" title="Play/Pause" class="play-main">▶</button>
-            <button id="next-btn" title="Next">⏭</button>
+                    <div class="slider-container">
+                        <span id="current-time">0:00</span>
+                        <input type="range" id="seek-slider" min="0" max="100" value="0">
+                        <span id="total-duration">0:00</span>
+                    </div>
+
+                    <div class="controls-row">
+                        <div class="controls">
+                            <button id="prev-btn" title="Previous">⏮</button>
+                            <button id="play-btn" title="Play/Pause" class="play-main">▶</button>
+                            <button id="next-btn" title="Next">⏭</button>
+                        </div>
+
+                        <div class="volume-container">
+                            <i id="volume-icon" class="fas fa-volume-up"></i>
+                            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="playlist-container">
+                    <h3>Playlist</h3>
+                    <ul id="playlist-queue">
+                    </ul>
+                </div>
             </div>
-            
-            <div class="volume-container">
-            <i id="volume-icon" class="fas fa-volume-up"></i>
-            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7">
-            </div>
-        </div>
-        </div>
+            <p>I produce electronic music under the alias <a href="https://soundcloud.com/znv3798">Zenvau</a> mainly
+                producing Drum & Bass and Future Bass music.
+                I also make other EDM genres like Dubstep,
+                even trying my hand on some orchestral music, ultimately specializing in melodic music and
+                having a diverse catalog of original tracks and remixes.
+                Chill and lo-fi music falls under my other alias, SILK||KEY. My DAW (digital audio workstation) of
+                choice is FL Studio, an app that I have practiced using throughout the years
+                and I'm still learning more about it.
+            </p><br>
+            <h4 style="color: #b540ff;">MY MAIN GENRES</h4>
+            <li><b>DRUM & BASS (DnB)</b> - This genre is basically what most of my music are in and elements
+                of the genre can be found in my other tracks in other genres. I like the fast-paced nature of it that
+                has
+                a unique kind of energy and it can be molded into a more melodic sound, which I prefer, or it can become
+                dark and gritty.</li><br>
 
-        <div class="playlist-container">
-        <h3>Playlist</h3>
-        <ul id="playlist-queue">
-        </ul>
+            <li><b>FUTURE BASS</b> - A genre that I'm quite fond of as I started out with it. It is typically melodic
+                which is why I like to make it,
+                especially its own sub-genre of "Kawaii Future Bass" that is heavily influenced by Japanese anime and
+                the bubbly sound of J-Pop.</li><br>
+
+            <li><b>DRUMSTEP</b> - It is basically dubstep with DnB tempo or a half-time DnB. I am more familiar and
+                comfortable with the tempo of DnB which is around 170-180 BPM
+                as I just like the speed that comes from it. This genre is sometimes used to experiment with sound
+                design which allows for more unconventional sounds
+                especially the bass.</li>
+            <br>
+            <h4 style="color: #b540ff;">OTHER GENRES I TRIED</h4>
+            <li><b>FUTURE HOUSE</b> - House genres are the ones I'm very unfamiliar with. I grew up listening to electro
+                house and future house however,
+                I hadn't considered trying to make it before. I wanted to experiment with my sounds and what I can do.
+                Future house is similar to my usual genres
+                in terms of sound with more of a focus on the bass.</li><br>
+
+            <li><b>HAPPY HARDCORE</b> - The upbeat dance genre. It is in a similar tempo range of DnB but with a four on
+                the floor beat
+                so I wanted to try my hand at making one and I thoroughly enjoyed it. It's happy and melodic, it fits
+                with my usual sound design.</li><br>
+
+            <li><b>HANDS UP & HARDSTYLE</b> - Similar to happy hardcore but at a slower tempo of around 150 BPM. It is
+                still highly danceable and is
+                commonly found on big stage electronic concerts. It has a unique kick and bassline sound that I found
+                interesting.</li><br>
+
+            <li><b>LO-FI & CHILLSTEP</b> - Something for when you need to study or just chill out. This was honestly the
+                most difficult to make for me
+                as it strays from my usual sound design by a lot but satisfying for when I pull it off well.</li><br>
+
+            <li><b>PHONK</b> - Just a genre that I found interesting. It is a bass-heavy hip-hop influenced genre that
+                went on to be viral on the internet.
+            </li>
+            <br>
+            <p>Electronic music production has been a primary interest and a hobby of mine since I was in junior high
+                school with a bit of influence from
+                my uncles who are audio engineers. I had no professional training nor education
+                as everything is self-taught at most. I have been passionate about music, especially EDM where there's a
+                variety of sounds
+                that can bring many types of emotions and feelings out of a person from the speed and intensity of Drum
+                & Bass to the melancholy of Melodic Dubstep.
+                EDM can be shaped by the artist the makes it.
+            </p>
         </div>
-    </div>
-    <p>PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT 
-        PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT 
-        PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT
-        PLACEHOLDER TEXT PLACEHOLDER TEXT PLACEHOLDER TEXT  
-    </p>
-    </div>
     </section>
 
 
-  <div class="footer">
+    <div class="footer">
         <br>
         test
-  </div>
+    </div>
 
 
 
@@ -98,9 +200,10 @@
 
 
 
-</div>
+    </div>
 
-  <script src="musicplayer.js"></script>
-  <script src="nav.js"></script>
+    <script src="musicplayer.js"></script>
+    <script src="nav.js"></script>
 </body>
+
 </html>
